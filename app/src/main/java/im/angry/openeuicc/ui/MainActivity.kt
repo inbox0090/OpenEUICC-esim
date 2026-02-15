@@ -103,9 +103,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         withContext(Dispatchers.Main) {
-            repo.availableChannels.forEachIndexed { idx, channel ->
+            repo.availableChannels.forEach { channel ->
                 spinnerAdapter.add(channel.name)
-                fragments.add(EuiccManagementFragment.newInstance(idx))
+                fragments.add(EuiccManagementFragment.newInstance(channel.slotId))
             }
 
             if (fragments.isNotEmpty()) {

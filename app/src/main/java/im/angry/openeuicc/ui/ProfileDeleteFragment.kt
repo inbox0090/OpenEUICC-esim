@@ -60,8 +60,8 @@ class ProfileDeleteFragment : DialogFragment(), EuiccFragmentMarker {
             try {
                 doDelete()
             } catch (e: Exception) {
-                Log.d(ProfileDownloadFragment.TAG, "Error deleting profile")
-                Log.d(ProfileDownloadFragment.TAG, Log.getStackTraceString(e))
+                Log.d(TAG, "Error deleting profile")
+                Log.d(TAG, Log.getStackTraceString(e))
             } finally {
                 if (parentFragment is EuiccProfilesChangedListener) {
                     (parentFragment as EuiccProfilesChangedListener).onEuiccProfilesChanged()
