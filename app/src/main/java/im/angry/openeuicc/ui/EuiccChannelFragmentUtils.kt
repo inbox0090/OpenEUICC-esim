@@ -20,7 +20,7 @@ val <T> T.slotId: Int where T: Fragment, T: EuiccFragmentMarker
 
 val <T> T.channel: EuiccChannel where T: Fragment, T: EuiccFragmentMarker
     get() =
-        (requireActivity().application as OpenEUICCApplication).euiccChannelRepo.availableChannels[slotId]
+        (requireActivity().application as OpenEUICCApplication).euiccChannelRepo.availableChannels.first { it.slotId == slotId }
 
 interface EuiccProfilesChangedListener {
     fun onEuiccProfilesChanged()
